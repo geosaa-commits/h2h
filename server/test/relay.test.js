@@ -6,6 +6,7 @@ import { after, test as run } from 'node:test'
 import { start } from '../server.js'
 import { memoryStore, overHttp, overTcp, redisStore } from '../store.js'
 import { fakeRedis } from './fake-redis.js'
+import { QUESTIONS } from '../../hooks/questions.js'
 import { cleanPlace, cleanStack, risky } from '../../hooks/filter.js'
 
 const servers = []
@@ -190,6 +191,19 @@ test('report ends the chat, blocks both ways and keeps the last messages', async
   await a.wait()
   await b.wait()
   assert.deepEqual((await a.do('poll', { after: 0 })).events, [])
+})
+
+test('questions are random and do not repeat within a chat', async () => {
+  const person = await world()
+  const [a, b] = [await person(), await person()]
+  const seen = [(await meet(a, b))[0].question]
+  for (let i = 0; i < 30; i++) {
+    await b.do('question')
+    seen.push((await a.until('question')).text)
+  }
+  assert.equal(new Set(seen).size, 31)
+  const places = seen.map((q) => QUESTIONS.indexOf(q))
+  assert.notDeepEqual(places, [...places].sort((x, y) => x - y), 'not in list order')
 })
 
 test('strangers and wrong tokens get nothing', async () => {

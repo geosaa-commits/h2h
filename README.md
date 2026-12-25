@@ -61,4 +61,8 @@ In Claude Code, open `/plugin`, choose h2h, then **Configure options**, and set 
 
 Run the tests with `npm test`. New questions are welcome in [`hooks/questions.js`](hooks/questions.js), as long as they are your own words.
 
+## Credits
+
+The idea of starting with a big question comes from *The Book of Questions* by Gregory Stock (Workman Publishing), a lovely book to own. h2h's questions are its own, and the book, its author and its publisher are not connected to h2h.
+
 h2h is an independent project. It is not made or endorsed by Anthropic. MIT licence.

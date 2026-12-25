@@ -1,7 +1,7 @@
 // h2h while you wait: the Claude Code side.
 // It never reads your prompts, Claude's answers or your code. Its only network calls go to the h2h server below.
 import { cleanPlace, cleanStack, risky } from './filter.js'
-import { QUESTIONS } from './questions.js'
+import { nextQuestion } from './questions.js'
 import { detectStack } from './stack.js'
 import { band, pane } from './view.js'
 
@@ -9,7 +9,7 @@ const PANE = 'h2h'
 const START = {
   stage: 'idle', // idle, offer, setup, find, alone, invite, chat, rate, error
   online: false, run: 0, after: 0, polling: false, fails: 0,
-  peer: null, room: '', question: '', msgs: [], thoughts: [], warn: '', draft: '',
+  peer: null, room: '', question: '', asked: [], msgs: [], thoughts: [], warn: '', draft: '',
   ending: false, endMine: false, endAt: 0, left: 10, why: '', rating: '', star: false,
   friend: '', again: false, answered: false, claudeDone: false,
 }
@@ -117,7 +117,7 @@ export function register(on, options) {
       save: () => saveProfile($),
       close: () => finish($),
       thought: (value) => value.trim() && set({ thoughts: [...S.thoughts, value.trim()].slice(-5) }),
-      another: () => set({ question: another(S.question) }),
+      another: () => set(ask()),
       accept: () => reply($, true),
       decline: () => reply($, false),
       say: (value) => say($, value),
@@ -131,9 +131,10 @@ export function register(on, options) {
   })
 }
 
-const another = (now) => {
-  const rest = QUESTIONS.filter((q) => q !== now)
-  return rest[Math.floor(Math.random() * rest.length)]
+/** A new random question for someone reflecting alone, without repeats. */
+const ask = () => {
+  const question = nextQuestion(S.asked)
+  return { question, asked: [...S.asked, question].slice(-60) }
 }
 
 function redraw($) {
@@ -296,7 +297,7 @@ async function heard($, event) {
     Object.assign(S, { stage: 'chat', peer: event.peer, room: event.room, question: event.question, again: event.again, msgs: [], warn: '', draft: '' })
   } else if (event.type === 'said') S.msgs = [...S.msgs, { mine: event.mine, text: event.text }].slice(-50)
   else if (event.type === 'question') S.question = event.text
-  else if (event.type === 'alone') Object.assign(S, { stage: 'alone', question: S.question || another('') })
+  else if (event.type === 'alone') Object.assign(S, { stage: 'alone', ...ask() })
   else if (event.type === 'invite') Object.assign(S, { stage: 'invite', friend: event.friend, answered: false })
   else if (event.type === 'uninvite') Object.assign(S, { stage: 'alone', friend: '' })
   else if (event.type === 'ending') {

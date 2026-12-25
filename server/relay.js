@@ -4,7 +4,7 @@
 // touches the network, so the same rules run on your computer (memory) and on Vercel (Redis). See store.js.
 import { createHash, randomBytes, randomInt } from 'node:crypto'
 import { cleanPlace, cleanStack, risky } from '../hooks/filter.js'
-import { QUESTIONS } from '../hooks/questions.js'
+import { nextQuestion } from '../hooks/questions.js'
 
 const ANIMALS = ('Otter Heron Fox Badger Lynx Owl Hare Wren Seal Moose Crane Beaver Raven Ibex Gecko Panda Koala Puffin Marmot ' +
   'Falcon Bison Dolphin Hedgehog Magpie Tapir Walrus Kestrel Newt Robin Stork').split(' ')
@@ -75,12 +75,12 @@ export function act(state, t, action, { token, address, body = {} } = {}, limits
   }
   function open(pair) {
     const room = newId()
-    const q = randomInt(QUESTIONS.length)
-    rooms[room] = { pair, q, log: [], over: false, rated: [], ends: 0, until: 0 }
+    const question = nextQuestion()
+    rooms[room] = { pair, asked: [question], log: [], over: false, rated: [], ends: 0, until: 0 }
     for (const u of pair) Object.assign(live[u], { state: 'chat', room, invite: '' })
     for (const u of pair) {
       const o = otherIn(pair, u)
-      tell(u, { type: 'matched', room, question: QUESTIONS[q], again: mutual(u, o), peer: { nick: users[o].nick, stack: live[o].stack, place: live[o].place } })
+      tell(u, { type: 'matched', room, question, again: mutual(u, o), peer: { nick: users[o].nick, stack: live[o].stack, place: live[o].place } })
     }
   }
   /** Ends an invitation without a chat. `apart` keeps the two from being paired again during this wait. */
@@ -208,8 +208,9 @@ export function act(state, t, action, { token, address, body = {} } = {}, limits
     },
     question() {
       const room = chat()
-      room.q = (room.q + 1 + randomInt(QUESTIONS.length - 1)) % QUESTIONS.length
-      room.pair.forEach((u) => tell(u, { type: 'question', text: QUESTIONS[room.q] }))
+      const text = nextQuestion(room.asked)
+      room.asked = [...(room.asked ?? []), text].slice(-60)
+      room.pair.forEach((u) => tell(u, { type: 'question', text }))
     },
     /** This person's Claude has finished. In a chat that starts the countdown, for both. */
     done() {

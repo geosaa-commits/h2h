@@ -1,4 +1,13 @@
 // Original questions, written for h2h. Add your own at the end.
+// Inspired by the idea of "The Book of Questions" by Gregory Stock. None of its questions are used here.
+
+/** A random question that is not among those already asked. Starts over once all have been used. */
+export function nextQuestion(asked = []) {
+  const left = QUESTIONS.filter((q) => !asked.includes(q))
+  const from = left.length ? left : QUESTIONS
+  return from[Math.floor(Math.random() * from.length)]
+}
+
 export const QUESTIONS = [
   'What would you keep doing even if nobody ever found out?',
   'What do you know now that nobody could have told you?',
