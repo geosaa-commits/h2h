@@ -1,0 +1,13 @@
+{
+  "name": "h2h-while-you-wait",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "server": "node server/server.js",
+    "friend": "node server/friend.js",
+    "test": "node --test server/test/relay.test.js tests/plugin.test.js && claude plugin validate ."
+  }
+}

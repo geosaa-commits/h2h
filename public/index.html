@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>h2h while you wait</title>
+<meta name="claude:search" content="Landing page for h2h while you wait, an open source Claude Code plugin that pairs two people for a short text chat while Claude works. Visitors can copy the install command, learn the commands, play a scripted demo and read how matching, stars and privacy work. Bold blue and orange halves with two people facing each other. Also: developer chat roulette, human to human.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--you:#8AB8FF;--them:#FFB65C;--ink:#15171C;--paper:#F4F2EC}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:22px;line-height:1.2}
+a{color:inherit}
+button,.btn{font:inherit;font-weight:600;min-height:48px;padding:10px 22px;border:2px solid var(--ink);border-radius:0;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.solid{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(56px,8vw,104px) max(5vw,18px)}
+.in{max-width:1160px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(90deg,var(--you) 50%,var(--them) 50%);min-height:min(100svh,860px);display:flex;flex-direction:column;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,18px)}
+nav b{font-size:26px;letter-spacing:-.03em}
+nav div{display:flex;gap:clamp(14px,3vw,32px)}
+nav a{text-underline-offset:5px;text-decoration:none;padding:10px 0;font-weight:600}
+nav a:hover{text-decoration:underline}
+.lead{text-align:center;padding:clamp(18px,3vw,36px) 18px 0;max-width:940px;margin:0 auto}
+.lead h1{font-size:clamp(36px,6vw,66px)}
+.lead p{margin:16px auto 22px;font-size:clamp(17px,2vw,20px);max-width:560px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lead small{display:block;margin-top:12px;font-size:15px}
+.meet{margin-top:auto;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding-top:28px}
+.meet svg{display:block;overflow:visible;width:min(100%,430px);height:auto}
+.meet svg:first-child{justify-self:end;margin-right:clamp(10px,10vw,150px)}
+.meet svg:nth-child(2){justify-self:start;margin-left:clamp(10px,10vw,150px)}
+.ask{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(320px,74vw);background:var(--paper);padding:20px 22px 10px;text-align:center}
+.ask p{font-size:21px;font-weight:600;line-height:1.2;min-height:3.6em;display:grid;place-items:center}
+.ask button{border:0;min-height:44px;padding:0 10px;font-weight:400;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.lid{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+.lid.b{animation-delay:1.7s}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
+@media(max-width:760px){nav div a:nth-child(-n+2){display:none}.meet{padding-top:190px}.meet svg:first-child{margin-right:4px}.meet svg:nth-child(2){margin-left:4px}.ask{bottom:auto;top:18px}}
+</style>
+<header class="hero">
+  <nav aria-label="Main"><b>h2h</b><div><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="https://github.com/geosaa-commits/h2h" data-gh>GitHub</a></div></nav>
+  <div class="lead">
+    <h1>Talk to another human while the machine does the work</h1>
+    <p>Your prompt is running. Somewhere, someone else is waiting too. h2h puts you in the same chat until one of you gets an answer.</p>
+    <div class="cta"><a class="btn solid" href="#install">Install h2h</a><a class="btn" href="#demo">Try the demo</a></div>
+    <small>Open source, for Claude Code</small>
+  </div>
+  <div class="meet">
+    <svg viewBox="0 0 340 400" aria-hidden="true">
+      <path d="M-10 400C0 336 66 312 126 300L216 296C268 312 312 344 326 400Z" fill="#FFB65C"/>
+      <path d="M-10 400C0 336 66 312 126 300L150 298C108 330 92 360 90 400Z" fill="#E8923A"/>
+      <path d="M122 312C128 268 110 248 100 220C76 150 110 62 200 58C262 56 288 96 288 140C288 154 296 166 309 188C315 200 304 206 294 208C297 218 298 224 291 230C296 238 292 244 286 249C288 268 276 280 242 277C226 276 219 290 221 312C200 334 146 334 122 312Z" fill="#F2C4A2"/>
+      <path d="M242 277C226 276 219 290 221 312C212 322 196 327 178 328C186 300 206 284 242 277Z" fill="#D99C74"/>
+      <path d="M96 212C54 112 108 32 200 32C262 28 306 64 296 112C262 94 236 102 216 122C214 146 206 156 190 156C184 190 160 222 118 244C108 234 100 224 96 212Z" fill="#15171C"/>
+      <ellipse cx="190" cy="182" rx="17" ry="23" fill="#F2C4A2"/><path d="M184 172C194 172 196 184 189 193" fill="none" stroke="#B87650" stroke-width="4" stroke-linecap="round"/>
+      <path d="M248 126C258 118 272 118 281 125" fill="none" stroke="#15171C" stroke-width="6" stroke-linecap="round"/>
+      <ellipse class="lid" cx="266" cy="150" rx="6" ry="9" fill="#15171C"/>
+      <path d="M289 230C276 238 264 234 256 222" fill="none" stroke="#8C4A2E" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <svg viewBox="0 0 340 400" aria-hidden="true"><g transform="translate(340 0) scale(-1 1)">
+      <circle cx="92" cy="62" r="46" fill="#15171C"/>
+      <path d="M-10 400C0 336 66 312 126 300L216 296C268 312 312 344 326 400Z" fill="#8AB8FF"/>
+      <path d="M-10 400C0 336 66 312 126 300L150 298C108 330 92 360 90 400Z" fill="#5C90E0"/>
+      <path d="M122 312C128 268 110 248 100 220C76 150 110 62 200 58C262 56 288 96 288 140C288 154 294 168 304 190C309 201 301 206 293 208C298 217 299 224 291 230C297 238 293 245 286 249C286 268 274 280 242 277C226 276 219 290 221 312C200 334 146 334 122 312Z" fill="#8A5234"/>
+      <path d="M242 277C226 276 219 290 221 312C212 322 196 327 178 328C186 300 206 284 242 277Z" fill="#653822"/>
+      <path d="M94 214C60 120 104 40 196 38C250 36 284 62 288 104C246 92 212 116 198 160C178 196 150 222 116 238C106 232 98 224 94 214Z" fill="#15171C"/>
+      <ellipse cx="186" cy="186" rx="16" ry="22" fill="#8A5234"/><circle cx="184" cy="216" r="7" fill="#F4F2EC"/>
+      <path d="M250 124C260 117 272 118 280 125" fill="none" stroke="#15171C" stroke-width="6" stroke-linecap="round"/>
+      <ellipse class="lid b" cx="264" cy="152" rx="6" ry="9" fill="#15171C"/>
+      <circle cx="264" cy="152" r="23" fill="none" stroke="#F4F2EC" stroke-width="5"/><path d="M241 152L196 164" stroke="#F4F2EC" stroke-width="5"/>
+      <path d="M289 230C274 240 262 234 254 220" fill="none" stroke="#3E1D10" stroke-width="5" stroke-linecap="round"/>
+    </g></svg>
+    <div class="ask"><p id="q" aria-live="polite">What would you keep doing even if nobody ever found out?</p><button id="nextq" type="button">Ask us another</button></div>
+  </div>
+</header>
+
+<main>
+<style>
+#demo{background:var(--ink);color:var(--paper)}
+#demo .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+#demo .say p{margin:18px 0 0;max-width:36ch}
+#demo .say button{margin-top:24px;border-color:var(--paper)}
+#demo :focus-visible{outline-color:var(--paper)}
+.term{background:#1B1E25;border:1px solid #454955;color:#E6E4DE;font:15px/1.5 'IBM Plex Mono',ui-monospace,monospace;height:560px;display:flex;flex-direction:column}
+.term>.top{background:#262A33;color:#B9BBC4;padding:10px 18px;font-size:14px;display:flex;justify-content:space-between;gap:12px}
+#scr{flex:1;min-height:0;padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.term button{font-size:15px;border:1px solid #6A6F7D;min-height:44px;padding:6px 16px}
+.term .go{background:var(--them);border-color:var(--them);color:#1D1406}
+.term .send{background:var(--you);border-color:var(--you);color:#0D1626}
+.term .on{background:var(--you);border-color:var(--you);color:#0D1626}
+.term .star[aria-pressed=true]{background:var(--them);color:#1D1406}
+.term .star{border-color:var(--them);text-align:left;justify-content:flex-start}
+.term input,.term textarea{font:16px/1.4 'IBM Plex Mono',monospace;background:var(--ink);color:#E6E4DE;border:1px solid var(--you);border-radius:0;padding:10px 12px;flex:1;min-height:44px}
+.term textarea{resize:none}
+.y{color:var(--you);font-weight:600}.t{color:var(--them);font-weight:600}.dim{color:#B0B3BD}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.two span{display:block}
+.card{background:#E6E4DE;color:var(--ink);padding:14px 16px;font-weight:600}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:0;overflow:hidden}
+.msgs div{display:grid;grid-template-columns:56px 1fr;gap:8px;overflow-wrap:anywhere;flex:none}
+.end{background:var(--them);color:#1D1406;padding:10px 14px;font-weight:600}.end div{display:flex;justify-content:space-between}
+.end i{display:block;height:8px;background:#1D1406;margin-top:6px;transition:width .9s linear}
+.warn{border:1px solid #FF9C8F;padding:10px 14px}.push{margin-top:auto}
+form{display:flex;gap:8px;margin:0}
+@media(max-width:820px){#demo .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="demo"><div class="in">
+  <div class="say">
+    <h2>Try a wait right here</h2>
+    <p>Say hello, send three messages, and see what happens when Claude finishes.</p>
+    <p>This is a demo, so Heron is scripted. In the real h2h, every human is a human.</p>
+    <button type="button" id="alone">Show me what happens when nobody is there</button>
+  </div>
+  <div class="term"><div class="top"><span><span class="y">h</span>2<span class="t">h</span> while you wait</span><span id="stat"></span></div><div id="scr"></div></div>
+</div></section>
+
+<style>
+#how{background:var(--paper)}
+#how ol{list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#how li{padding:26px 24px 30px;display:flex;flex-direction:column;gap:10px}
+#how li:nth-child(1){background:var(--you)}#how li:nth-child(2){background:linear-gradient(90deg,var(--you) 50%,var(--them) 50%)}#how li:nth-child(3){background:var(--them)}#how li:nth-child(4){background:var(--ink);color:var(--paper)}
+#how svg{height:72px;width:auto;align-self:flex-start;margin-bottom:14px}
+@media(max-width:980px){#how ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#how ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how"><div class="in">
+  <h2>One wait, start to finish</h2>
+  <ol>
+    <li><svg viewBox="0 0 96 72" aria-hidden="true"><rect width="96" height="72" fill="#15171C"/><path d="M14 20l12 10-12 10M34 42h22" fill="none" stroke="#F4F2EC" stroke-width="6"/></svg><h3>Claude gets to work</h3><p>After 15 seconds, h2h asks if you want company. Ignore it and nothing happens.</p></li>
+    <li><svg viewBox="0 0 96 72" aria-hidden="true"><path d="M0 0h54v40H22L8 54V40H0z" fill="#15171C"/><path d="M96 20H62v28H44v12h32l12 12V60h8z" fill="#F4F2EC"/></svg><h3>You talk to someone</h3><p>You each see a nickname, a general stack and a country, with one big question to start.</p></li>
+    <li><svg viewBox="0 0 96 72" aria-hidden="true"><text x="0" y="66" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="88" letter-spacing="-5" fill="#15171C">10</text></svg><h3>Ten seconds to say goodbye</h3><p>When one of your Claudes finishes, you both see a countdown. Then it is back to work.</p></li>
+    <li><svg viewBox="0 0 76 72" aria-hidden="true"><path d="M38 0l11 25 27 3-20 18 6 26-24-14-24 14 6-26L0 28l27-3z" fill="#FFB65C"/></svg><h3>Star each other, meet again</h3><p>If you both give a star, you are paired first the next time you are both waiting.</p></li>
+  </ol>
+</div></section>
+
+<style>
+#install{background:var(--ink);color:var(--paper)}
+#install :focus-visible{outline-color:var(--paper)}
+#install .cmd{margin:clamp(28px,4vw,44px) 0 14px;display:flex;background:var(--you);color:var(--ink);align-items:stretch}
+#install .cmd code{flex:1;padding:22px clamp(16px,2.5vw,28px);font:600 clamp(16px,2.3vw,26px)/1.35 'IBM Plex Mono',ui-monospace,monospace;overflow-wrap:anywhere}
+#install .cmd button{border:0;background:var(--them);color:var(--ink);min-width:110px;flex:none}
+#install .also{max-width:68ch}
+#install .cols{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px)}
+#install h3{font-size:28px;margin-bottom:18px}
+#install ol{margin:0;padding:0;list-style:none;counter-reset:n}
+#install ol li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-top:1px solid #5A5E6B}
+#install ol li::before{content:counter(n);font-weight:700;font-size:26px;line-height:1;color:var(--them)}
+#install dl{margin:0}#install dl div{padding:14px 0;border-top:1px solid #5A5E6B}
+#install dt{font:600 18px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:var(--you)}#install dd{margin:4px 0 0}
+@media(max-width:760px){#install .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#install .cmd{flex-direction:column}}
+</style>
+<section class="band" id="install"><div class="in">
+  <h2>Install it with one line</h2>
+  <div class="cmd"><code id="line">/plugin install geosaa-commits/h2h</code><button type="button" id="copy" aria-live="polite">Copy</button></div>
+  <p class="also">Type it in Claude Code in your terminal. h2h then also works in the VS Code extension and the Claude desktop app on the same computer.</p>
+  <div class="cols">
+    <div><h3>The first time</h3><ol>
+      <li><span>Give Claude something to do. After 15 seconds, h2h asks if you want to talk to someone.</span></li>
+      <li><span>Check your stack, choose country, city or hidden, and confirm you are 18 or older.</span></li>
+      <li><span>Say hello. No account, no email, no password.</span></li>
+    </ol></div>
+    <div><h3>Whenever you like</h3><dl>
+      <div><dt>/h2h</dt><dd>Change what other people see about you</dd></div>
+      <div><dt>/h2h pause</dt><dd>Stop the offers until you want them back</dd></div>
+      <div><dt>/h2h delete</dt><dd>Erase your nickname, stars and ratings</dd></div>
+    </dl></div>
+  </div>
+</div></section>
+
+<style>
+#real{background:var(--them)}
+#real .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end}
+#real h2{font-size:clamp(44px,8vw,92px)}
+#real p{font-size:20px}#real p+p{margin-top:14px}
+@media(max-width:760px){#real .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="real"><div class="in">
+  <h2>We won't fake a human</h2>
+  <div><p>That would defeat the whole purpose. No bots, no AI stand-ins, no invented “people online” number.</p><p>If nobody else is waiting, we say so. The question is then yours to think about, with a private place to write.</p></div>
+</div></section>
+
+<style>
+#privacy{padding:0;display:grid;grid-template-columns:1fr 1fr;background:var(--you)}
+#privacy>div{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+#privacy>div+div{background:var(--ink);color:var(--paper)}
+#privacy h2{font-size:clamp(30px,4vw,44px)}
+#privacy ul{list-style:none;margin:28px 0 0;padding:0;font-size:20px}
+#privacy li{padding:12px 0;border-top:1px solid currentColor}
+#privacy p{margin-top:24px;max-width:46ch}#privacy .btn{margin-top:20px;border-color:var(--paper)}#privacy :focus-visible{outline-color:var(--paper)}
+@media(max-width:760px){#privacy{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="privacy">
+  <div><h2>What the other human sees</h2><ul><li>A random nickname, like Otter</li><li>Your general stack, like TypeScript and React</li><li>Your country, or your city if you choose. Or nothing</li><li>The messages you type</li></ul></div>
+  <div><h2>What h2h never sends</h2><ul><li>Your prompts and Claude's answers</li><li>Your code and file names</li><li>Project, client or company names from your work</li><li>Your real name or email</li></ul><p>Links, keys and email addresses typed in the chat are stopped before they are sent. It is a safety net, so still keep secrets out of the chat.</p><p>Don't take our word for it. All the code is public.</p><a class="btn" href="https://github.com/geosaa-commits/h2h" data-gh>Read the code on GitHub</a></div>
+</section>
+
+<style>
+#faq .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;font-size:21px;font-weight:600;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1}details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;max-width:62ch}
+@media(max-width:760px){#faq .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq"><div class="in">
+  <h2>Good to know</h2>
+  <div>
+    <details open><summary>What do I need?</summary><p>Claude Code 2.1.337 or later in the terminal. For VS Code, extension 2.1.299 or later. If a company manages your Claude Code, it may block personal plugins.</p></details>
+    <details><summary>Where does it work?</summary><p>In Claude Code in the terminal, in the VS Code extension, and in the Code tab of the Claude desktop app.</p></details>
+    <details><summary>Will the chat distract Claude?</summary><p>No. The chat sits in its own pane and is never sent to Claude as a prompt.</p></details>
+    <details><summary>What if someone behaves badly?</summary><p>You can leave, report and block at any moment. h2h is for adults, and you only meet someone again if you both gave a star.</p></details>
+    <details><summary>How do I remove it?</summary><p>Type /h2h delete to erase your data, then /plugin uninstall h2h to remove the plugin.</p></details>
+    <details><summary>Is this made by Anthropic?</summary><p>No. h2h is an independent project for people who use Claude Code. It is not made or endorsed by Anthropic.</p></details>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{background:linear-gradient(90deg,var(--you) 50%,var(--them) 50%);text-align:center;padding:clamp(56px,8vw,110px) 18px 28px}
+footer h2{max-width:17ch;margin:0 auto 26px;font-size:clamp(38px,6vw,68px)}
+footer p{margin-top:clamp(48px,7vw,90px);font-size:15px}
+</style>
+<footer>
+  <h2>The code is writing itself. Go say hello.</h2>
+  <div class="cta"><a class="btn solid" href="#install">Install h2h</a><a class="btn" href="https://github.com/geosaa-commits/h2h" data-gh>GitHub</a></div>
+  <p>h2h while you wait. Human to human. An independent project, not affiliated with Anthropic.</p>
+</footer>
+
+<script>
+{
+const Q=['What would you keep doing even if nobody ever found out?','What do you know now that nobody could have told you?','Is it better to be understood or to be forgiven?','When did you last change your mind about something that mattered?','If you swapped memories with a stranger tonight, which one would be you?'];
+const R=['Ha, same here. I think I would still cook for people.','Is it still kindness if nobody sees it?','I like that. Stealing it for dinner tonight.'];
+const RISK=/https?:|www\.|\S+@\S+\.\S+|sk-|api[_ -]?key|password|[A-Za-z0-9_-]{24,}|\w+\.(com|io|dev|ch|net|org)\b/i;
+const $=i=>document.getElementById(i);
+// Fills every GitHub link and the install line.
+const REPO='geosaa-commits/h2h';
+if(REPO){$('line').textContent='/plugin install '+REPO;document.querySelectorAll('[data-gh]').forEach(a=>a.href='https://github.com/'+REPO)}
+else document.querySelectorAll('[data-gh]').forEach(a=>a.title='GitHub link to be added');
+let hq=0;$('nextq').onclick=()=>{hq=(hq+1)%Q.length;$('q').textContent=Q[hq]};
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('line').textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren($('line'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2000)};
+const fresh=()=>({s:'offer',m:[],q:0,n:0,left:10,rate:'',star:false,warn:false,draft:'',note:''});
+let S=fresh(),run=0,tick;
+const scr=$('scr'),stat=$('stat');
+const el=(t,c,x,...k)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;e.append(...k);return e};
+const btn=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
+const go=(o,focus=true)=>{Object.assign(S,o);draw(focus)};
+const later=(ms,f)=>{const r=run;setTimeout(()=>{if(r===run)f()},ms)};
+const reset=s=>{run++;clearInterval(tick);S=fresh();S.s=s||'offer'};
+const card=x=>el('div','card',x);
+function hello(){run++;clearInterval(tick);go({s:'find'});later(1800,()=>{go({s:'chat',m:[]});later(1200,()=>hear('Hi! Also stuck waiting?'))})}
+function hear(t){if(S.s!=='chat'&&S.s!=='end')return;S.m.push(['Heron',t]);draw(false)}
+function count(){clearInterval(tick);tick=setInterval(()=>{S.left--;if(S.left<=0){clearInterval(tick);go({s:'rate'},false)}else{const n=$('n');if(n){n.textContent=S.left;$('bar').style.width=S.left*10+'%'}}},1000)}
+function send(e){e.preventDefault();const t=S.draft.trim();if(!t)return;
+  if(RISK.test(t)){go({warn:true});return}
+  S.m.push(['You',t]);S.draft='';S.warn=false;const n=S.n++;draw();
+  later(1200,()=>hear(R[n]||'Good luck with your build!'));
+  if(n===2)later(2600,()=>{if(S.s==='chat'){go({s:'end',left:10});count()}})}
+function draw(focus=true){
+  const had=document.activeElement===$('msg');scr.replaceChildren();
+  const add=(...k)=>scr.append(...k.filter(Boolean)),s=S.s;
+  const busy=!['end','rate','bye'].includes(s);
+  stat.textContent=s==='chat'?'Connected':s==='end'?'Ending':'';
+  if(s==='offer'||s==='again'||s==='bye')add(el('div','','> add rate limiting to uploads and test it'),el('div','dim',busy?'Claude is working…':'Claude is done. All 14 tests pass.'));
+  if(s==='offer'||s==='again')add(el('div','push','',el('div','t',s==='offer'?'Talk to another human while the machine does the work?':'★ Heron is waiting too.'),el('div','',s==='offer'?'We will look for someone who is waiting too.':'You starred each other last time.')),btn(s==='offer'?'Say hello':'Talk again','go',hello));
+  if(s==='bye')add(el('div','push','Back to work. See you at the next wait.'),btn('Play it again','go',()=>{reset();draw()}));
+  if(s==='find')add(el('div','push','Finding your human…'),el('div','dim','They will see this, and nothing else:'),el('div','two push','',el('div','','',el('span','y','Otter'),el('span','','TypeScript, React'),el('span','','Switzerland'))));
+  if(s==='alone'){const l=el('label','','Your thoughts, if you like'),a=el('textarea');l.htmlFor=a.id='thought';a.placeholder='Take your time';a.value=S.note;a.oninput=()=>S.note=a.value;
+    add(el('div','','',el('b','','No other human found.')),el('div','t',"We won't fake a human. That would defeat the whole purpose."),el('div','','So this question is all yours.'),card(Q[S.q]),l,a,el('div','dim','Only for you. This stays in your browser.'),
+    el('div','row','',btn('Another question','',()=>go({q:(S.q+1)%Q.length})),btn('Back to the start','',()=>{reset();draw()})))}
+  if(s==='chat'||s==='end'){
+    const ms=el('div','msgs');ms.setAttribute('aria-live','polite');S.m.slice(-4).forEach(([w,t])=>ms.append(el('div','','',el('span',w==='You'?'y':'t',w),el('span','',t))));
+    const f=el('form'),i=el('input'),b=el('button','send','Send');i.id='msg';i.setAttribute('aria-label','Message to Heron');i.placeholder='Say something human';i.autocomplete='off';i.value=S.draft;i.oninput=()=>S.draft=i.value;f.onsubmit=send;f.append(i,b);
+    let end;if(s==='end'){end=el('div','end','',el('div','','',el('span','','Claude is done. Say goodbye.'),el('span','',String(S.left))));end.querySelector('span:last-child').id='n';const bar=el('i');bar.id='bar';bar.style.width=S.left*10+'%';end.append(bar)}
+    add(el('div','two','',el('div','','',el('span','y','You, as Otter'),el('span','','TypeScript, React'),el('span','','Switzerland')),el('div','','',el('span','t','Heron'),el('span','','Go, Postgres'),el('span','','Brazil'))),card(Q[S.q]),ms,S.warn&&el('div','warn','Not sent. That looks like a link, key or address. Keep it human.'),end,f);
+    if(had||(focus&&S.n))i.focus({preventScroll:true})}
+  if(s==='rate'){const st=btn(S.star?'★ You starred Heron':'☆ Star Heron','star',()=>go({star:!S.star}));st.setAttribute('aria-pressed',S.star);
+    add(el('div','push','How was talking to Heron?'),el('div','dim','They never see your rating.'),el('div','row','',...['Meh','Good','Great'].map(r=>{const b=btn(r,S.rate===r?'on':'',()=>go({rate:r}));b.setAttribute('aria-pressed',S.rate===r);return b})),st,el('div','dim','If Heron stars you too, you meet again.'),btn('Back to work','go',()=>{const star=S.star;reset(star?'again':'bye');draw()}))}
+}
+$('alone').onclick=()=>{reset('find');draw();later(1800,()=>go({s:'alone',q:0}));document.querySelector('.term').scrollIntoView({block:'nearest'})};
+const start=d=>{if(d&&d.S){S=d.S;hq=d.hq|0;$('q').textContent=Q[hq];if(S.s==='find')S.s='offer';if(S.s==='end')count()}draw(false)};
+window.claude?.hot?.snapshot?.(()=>({S,hq}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

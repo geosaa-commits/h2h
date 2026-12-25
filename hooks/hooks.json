@@ -1,0 +1,1 @@
+{ "description": "h2h while you wait", "modules": ["./register.js"] }

@@ -1,0 +1,7 @@
+node_modules/
+.vercel/
+.env*
+h2h-data.json*
+.claude-plugin/types/
+tsconfig.json
+.DS_Store

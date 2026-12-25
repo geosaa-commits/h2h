@@ -1,0 +1,28 @@
+{
+  "name": "h2h",
+  "displayName": "h2h while you wait",
+  "version": "0.1.0",
+  "description": "Talk to another human while the machine does the work. Pairs you with someone else who is waiting for Claude.",
+  "author": { "name": "h2h" },
+  "homepage": "https://h2h-while-you-wait.vercel.app",
+  "repository": "https://github.com/geosaa-commits/h2h",
+  "license": "MIT",
+  "keywords": ["chat", "human", "break"],
+  "engines": { "claude-code": ">=2.1.326" },
+  "userConfig": {
+    "server": {
+      "type": "string",
+      "title": "h2h server",
+      "description": "Address of the h2h server that pairs people. Must start with https://, except on your own computer.",
+      "default": "https://h2h-while-you-wait.vercel.app"
+    },
+    "offer_after": {
+      "type": "number",
+      "title": "Offer after (seconds)",
+      "description": "How long Claude has to be working before h2h offers a chat.",
+      "default": 15,
+      "min": 1,
+      "max": 600
+    }
+  }
+}
