@@ -139,5 +139,8 @@ export function pane(ui, S, act) {
       ),
     )
 
-  return stack(line(S.warn || 'Something went wrong.', { color: 'error' }), Button({ key: 'close', label: 'Close', onPress: act.close }))
+  return stack(
+    line(S.warn || 'Something went wrong.', { color: 'error' }),
+    row(Button({ key: 'retry', label: 'Try again', variant: 'primary', onPress: act.retry }), Button({ key: 'close', label: 'Close', onPress: act.close })),
+  )
 }

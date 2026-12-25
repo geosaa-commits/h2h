@@ -15,7 +15,7 @@ async function relay(limits) {
 
 let copy = 0
 /** One person with Claude Code open. */
-async function person(server, { files = {}, saved = {} } = {}) {
+async function person(server, { files = {}, saved = {}, offline = { tries: 0 } } = {}) {
   const { register } = await import(`../hooks/register.js?copy=${++copy}`)
   const hooks = []
   const store = new Map(Object.entries(saved))
@@ -28,13 +28,14 @@ async function person(server, { files = {}, saved = {} } = {}) {
     store: { get: async (k) => store.get(k), set: async (k, v) => void store.set(k, structuredClone(v)), delete: async (k) => void store.delete(k) },
     clock: {
       now: async () => Date.now(),
+      sleep: (ms) => sleep(ms / 20),
       every: (ms, fn) => { const t = setInterval(fn, ms / 5); timers.add(t); return { cancel: () => clearInterval(t) } },
       after: (ms, fn) => { const t = setTimeout(fn, ms / 5); timers.add(t); return { cancel: () => clearTimeout(t) } },
     },
     command: { register: async () => {} },
     session: { surfaces: async () => ['terminal'] },
     fs: { exists: async (f) => f in files, read: async (f) => files[f] },
-    http: { fetch: async (url, init) => { const r = await fetch(url, init); return { ok: r.ok, status: r.status, text: await r.text() } } },
+    http: { fetch: async (url, init) => { if (offline.tries > 0) { offline.tries--; throw new Error(`h2h: $.http.fetch(${url}) failed: ENOTFOUND: getaddrinfo ENOTFOUND`) } const r = await fetch(url, init); return { ok: r.ok, status: r.status, text: await r.text() } } },
     ui: {
       invalidate: () => {}, toast: (t) => toasts.push(t), resolve: () => element,
       open: async ({ id }) => (panes.add(id), { isPlaced: true }),
@@ -195,6 +196,24 @@ test('closing the pane leaves the chat, delete erases everything', async () => {
   assert.equal(a.store.size, 0)
   await b.press('star')
   await b.press('finish')
+})
+
+test('a failed address lookup is retried, then explained with a way to try again', async () => {
+  const server = await relay()
+  const once = await person(server, { offline: { tries: 1 } })
+  await once.hello()
+  await once.sees('Finding your human')
+  await sleep(100)
+  assert.ok(!(await once.seen()).includes('Cannot reach'))
+  await once.fire('command.run', { command: 'h2h', args: 'delete' })
+  const offline = { tries: 99 }
+  const a = await person(server, { offline })
+  await a.hello()
+  await a.sees('Cannot reach the h2h server')
+  assert.ok(!/ENOTFOUND|getaddrinfo/.test(await a.seen()))
+  offline.tries = 0
+  await a.press('retry')
+  await a.sees('Finding your human')
 })
 
 test('says so when the server cannot be reached, and refuses an unsafe address', async () => {

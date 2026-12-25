@@ -127,6 +127,7 @@ export function register(on, options) {
       rating: (rating) => set({ rating }),
       star: () => set({ star: !S.star }),
       finish: () => rate($),
+      retry: () => look($),
     })
   })
 }
@@ -163,13 +164,23 @@ async function finish($, offerAgain = false) {
 
 // ---- the h2h server
 async function call($, action, body = {}) {
-  if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/.test(S.server)) throw new Error('The h2h server address must start with https://')
-  const res = await $.http.fetch(`${S.server}/v1/${action}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${S.token}` },
-    body: JSON.stringify(body),
-    timeoutMs: 30_000,
-  })
+  if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/.test(S.server)) throw Object.assign(new Error('The h2h server address must start with https://'), { known: true })
+  const send = () =>
+    $.http.fetch(`${S.server}/v1/${action}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${S.token}` },
+      body: JSON.stringify(body),
+      timeoutMs: 30_000,
+    })
+  let res
+  try {
+    res = await send()
+  } catch (error) {
+    // The address could not be looked up or reached, so nothing was sent: safe to try once more
+    if (!/ENOTFOUND|EAI_AGAIN|ECONNREFUSED|ENETUNREACH|EHOSTUNREACH/.test(String(error?.message ?? error))) throw error
+    await $.clock.sleep(1500)
+    res = await send()
+  }
   let data = {}
   try {
     data = JSON.parse(res.text)
@@ -250,7 +261,7 @@ async function look($) {
 }
 
 function fail($, error) {
-  const known = error.status ? error.message : /https/.test(error.message) ? error.message : `Cannot reach the h2h server at ${S.server}.`
+  const known = error.status || error.known ? error.message : `Cannot reach the h2h server (${S.server.replace(/^https?:\/\//, '')}). Check your internet connection, or a VPN or firewall, then try again.`
   Object.assign(S, { stage: 'error', online: false, warn: known })
   redraw($)
 }

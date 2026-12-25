@@ -1,7 +1,7 @@
 {
   "name": "h2h",
   "displayName": "h2h while you wait",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Talk to another human while the machine does the work. Pairs you with someone else who is waiting for Claude.",
   "author": { "name": "h2h" },
   "homepage": "https://h2h-wait.vercel.app",
