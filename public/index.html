@@ -160,8 +160,8 @@ nav a:hover{text-decoration:underline}
 </style>
 <section class="band" id="install"><div class="in">
   <h2>Install it with one line</h2>
-  <div class="cmd"><code id="line">/plugin install geosaa-commits/h2h</code><button type="button" id="copy" aria-live="polite">Copy</button></div>
-  <p class="also">Type it in Claude Code in your terminal. h2h then also works in the VS Code extension and the Claude desktop app on the same computer.</p>
+  <div class="cmd"><code id="line">/plugin install h2h --marketplace geosaa-commits/h2h</code><button type="button" id="copy" aria-live="polite">Copy</button></div>
+  <p class="also">Type it in Claude Code in your terminal, and choose to install it for yourself if you are asked. h2h then also works in the VS Code extension and the Claude desktop app on the same computer.</p>
   <div class="cols">
     <div><h3>The first time</h3><ol>
       <li><span>Give Claude something to do. After 15 seconds, h2h asks if you want to talk to someone.</span></li>
@@ -214,7 +214,7 @@ details p{padding:0 0 22px;max-width:62ch}
 <section class="band" id="faq"><div class="in">
   <h2>Good to know</h2>
   <div>
-    <details open><summary>What do I need?</summary><p>Claude Code 2.1.337 or later in the terminal. For VS Code, extension 2.1.299 or later. If a company manages your Claude Code, it may block personal plugins.</p></details>
+    <details open><summary>What do I need?</summary><p>Claude Code 2.1.326 or later in the terminal. To update, run <code>claude update</code> and start Claude Code again. For VS Code, extension 2.1.299 or later. If a company manages your Claude Code, it may block personal plugins.</p></details>
     <details><summary>Where does it work?</summary><p>In Claude Code in the terminal, in the VS Code extension, and in the Code tab of the Claude desktop app.</p></details>
     <details><summary>Will the chat distract Claude?</summary><p>No. The chat sits in its own pane and is never sent to Claude as a prompt.</p></details>
     <details><summary>What if someone behaves badly?</summary><p>You can leave, report and block at any moment. h2h is for adults, and you only meet someone again if you both gave a star.</p></details>
@@ -242,7 +242,7 @@ const Q=["What would you keep doing even if nobody ever found out?","What do you
 const $=i=>document.getElementById(i);
 // Fills every GitHub link and the install line.
 const REPO='geosaa-commits/h2h';
-if(REPO){$('line').textContent='/plugin install '+REPO;document.querySelectorAll('[data-gh]').forEach(a=>a.href='https://github.com/'+REPO)}
+if(REPO){$('line').textContent='/plugin install h2h --marketplace '+REPO;document.querySelectorAll('[data-gh]').forEach(a=>a.href='https://github.com/'+REPO)}
 else document.querySelectorAll('[data-gh]').forEach(a=>a.title='GitHub link to be added');
 // A random order for every visit, without repeats until all have been shown.
 let deck=[];const deal=()=>{if(!deck.length){deck=Q.filter(q=>q!==$('q').textContent);for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}}$('q').textContent=deck.pop()};

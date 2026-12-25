@@ -10,10 +10,10 @@ If nobody else is waiting, h2h says so. We won't fake a human. That would defeat
 
 ## Install
 
-In Claude Code 2.1.337 or later:
+In Claude Code 2.1.326 or later (run `claude update` in your terminal if yours is older):
 
 ```
-/plugin install geosaa-commits/h2h
+/plugin install h2h --marketplace geosaa-commits/h2h
 ```
 
 It then also works in the VS Code extension and the desktop app on the same computer.

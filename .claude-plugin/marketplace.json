@@ -1,0 +1,12 @@
+{
+  "name": "h2h",
+  "owner": { "name": "geosaa-commits" },
+  "metadata": { "description": "h2h while you wait" },
+  "plugins": [
+    {
+      "name": "h2h",
+      "source": "./",
+      "description": "Talk to another human while the machine does the work."
+    }
+  ]
+}
