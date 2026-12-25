@@ -5,6 +5,7 @@
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=20" },
+  "dependencies": { "redis": "6.4.0" },
   "scripts": {
     "server": "node server/server.js",
     "friend": "node server/friend.js",

@@ -1,10 +1,11 @@
-// The relay on Vercel. It needs a Redis database: Vercel > Storage > Upstash for Redis.
+// The relay on Vercel. It needs a Redis database: Vercel > Storage > Redis, or Upstash for Redis.
 import { createHandler, readBody } from '../../server/handle.js'
-import { redisStore } from '../../server/store.js'
+import { overHttp, overTcp, redisStore } from '../../server/store.js'
 
 const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
 const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN
-const handle = url && token ? createHandler({ store: redisStore({ url, token }) }) : null
+const send = process.env.REDIS_URL ? overTcp({ url: process.env.REDIS_URL }) : url && token ? overHttp({ url, token }) : null
+const handle = send && createHandler({ store: redisStore({ send }) })
 
 export const config = { api: { bodyParser: false } }
 

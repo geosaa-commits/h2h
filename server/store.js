@@ -45,14 +45,40 @@ return 1`
 const UNLOCK = `if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end return 0`
 const [LOCK, PEOPLE, NOW, STAMP] = ['h2h:lock', 'h2h:people', 'h2h:now', 'h2h:stamp']
 
-/** Redis over HTTP, as Upstash offers it on Vercel. One change at a time, guarded by a lock. */
-export function redisStore({ url, token, limits, fetch: send = fetch }) {
-  const redis = async (...command) => {
+/** Sends commands to Redis over HTTP, as Upstash offers it. */
+export function overHttp({ url, token, fetch: send = fetch }) {
+  return async (command) => {
     const res = await send(url, { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify(command) })
     const data = await res.json()
     if (data.error) throw new Error(`Redis: ${data.error}`)
     return data.result
   }
+}
+
+/** Sends commands to Redis at a redis:// or rediss:// address. One connection is shared by all requests. */
+export function overTcp({ url }) {
+  let client
+  const connect = async () => {
+    const { createClient } = await import('redis')
+    const c = createClient({ url, socket: { connectTimeout: 5000 } })
+    c.on('error', (error) => console.error('Redis:', error.message))
+    await c.connect()
+    return c
+  }
+  const send = async (command) => {
+    client ??= connect().catch((error) => {
+      client = null // try again on the next request
+      throw error
+    })
+    return (await client).sendCommand(command.map(String))
+  }
+  send.close = async () => (await client)?.destroy()
+  return send
+}
+
+/** Keeps the state in Redis. One change at a time, guarded by a lock. */
+export function redisStore({ send, limits }) {
+  const redis = (...command) => send(command)
   return {
     everyMs: 1000,
     async stamp() {

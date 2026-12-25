@@ -48,7 +48,7 @@ In Claude Code, open `/plugin`, choose h2h, then **Configure options**, and set 
 
 ## Run your own server
 
-`server/server.js` needs only Node 20 or later. To host it on Vercel, import this repository, then add **Upstash for Redis** under Storage and redeploy. Until then the server answers "not open yet".
+`server/server.js` needs only Node 20 or later and no packages. To host it on Vercel, import this repository, then add **Redis** or **Upstash for Redis** under Storage and redeploy. Until then the server answers "not open yet".
 
 ## How it is built
 

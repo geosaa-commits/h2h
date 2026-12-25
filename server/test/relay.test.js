@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test as run } from 'node:test'
 import { start } from '../server.js'
-import { memoryStore, redisStore } from '../store.js'
+import { memoryStore, overHttp, overTcp, redisStore } from '../store.js'
 import { fakeRedis } from './fake-redis.js'
 import { cleanPlace, cleanStack, risky } from '../../hooks/filter.js'
 
@@ -12,7 +12,9 @@ const servers = []
 after(() => servers.forEach((s) => (s.closeAllConnections(), s.close())))
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-for (const kind of ['memory', 'redis']) suite(kind)
+// Set TEST_REDIS=redis://127.0.0.1:6379 to use a real, empty Redis as well. It is wiped between tests.
+const REAL = process.env.TEST_REDIS
+for (const kind of ['memory', 'redis', ...(REAL ? ['real redis'] : [])]) suite(kind)
 
 function suite(kind) {
 const test = (name, fn) => run(`${name} (${kind})`, fn)
@@ -20,7 +22,17 @@ async function world(given = {}, { file = '' } = {}) {
   const limits = { goodbyeMs: 150, lonelyMs: 5000, perHour: 50, ...given }
   let store = memoryStore({ file, limits })
   if (kind === 'redis') {
-    store = { ...redisStore({ url: 'http://redis', token: 'x', limits, fetch: fakeRedis(file) }), everyMs: 60 }
+    store = { ...redisStore({ send: overHttp({ url: 'http://redis', token: 'x', fetch: fakeRedis(file) }), limits }), everyMs: 60 }
+  } else if (kind === 'real redis') {
+    const send = overTcp({ url: REAL })
+    await send(['FLUSHDB'])
+    after(() => send.close())
+    const keep = async (command) => {
+      const result = await send(command)
+      if (file && command[0] === 'EVAL' && command[8]) writeFileSync(file, command[8])
+      return result
+    }
+    store = { ...redisStore({ send: keep, limits }), everyMs: 60 }
   }
   const server = await start({ port: 0, limits, holdMs: 400, store })
   servers.push(server)
