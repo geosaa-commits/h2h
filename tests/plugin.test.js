@@ -38,6 +38,7 @@ async function person(server, { files = {}, saved = {}, offline = { tries: 0 } }
     http: { fetch: async (url, init) => { if (offline.tries > 0) { offline.tries--; throw new Error(`h2h: $.http.fetch(${url}) failed: ENOTFOUND: getaddrinfo ENOTFOUND`) } const r = await fetch(url, init); return { ok: r.ok, status: r.status, text: await r.text() } } },
     ui: {
       invalidate: () => {}, toast: (t) => toasts.push(t), resolve: () => element,
+      panes: async () => [...panes].map((id) => ({ id })),
       open: async ({ id }) => (panes.add(id), { isPlaced: true }),
       close: async ({ id }) => { if (panes.delete(id)) await fire('ui.close', { id, origin: { kind: 'plugin' } }) },
     },
@@ -214,6 +215,14 @@ test('a failed address lookup is retried, then explained with a way to try again
   offline.tries = 0
   await a.press('retry')
   await a.sees('Finding your human')
+})
+
+test('a pane that vanished does not stop later offers', async () => {
+  const a = await person(await relay())
+  await a.fire('command.run', { command: 'h2h', args: '' })
+  a.panes.clear() // gone without any close event
+  await a.ask()
+  await a.sees('Say hello')
 })
 
 test('says so when the server cannot be reached, and refuses an unsafe address', async () => {

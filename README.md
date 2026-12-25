@@ -25,6 +25,8 @@ It then also works in the VS Code extension and the desktop app on the same comp
 | `/h2h pause`, `/h2h resume` | Stop or restart the offers |
 | `/h2h delete` | Erase your nickname, stars and ratings |
 
+h2h offers a chat once Claude itself has been working for 15 seconds. A command that Claude leaves running in the background does not count, because Claude has already answered. You can always type `/h2h hello`.
+
 ## What leaves your computer
 
 - A random nickname, up to three technologies from [a fixed public list](hooks/filter.js), and a place if you typed one

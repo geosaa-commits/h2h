@@ -35,6 +35,12 @@ export function register(on, options) {
       S.ready = true
     }
     $.clock.every(1000, () => tick($))
+    // After a plugin update, a pane from before has nothing behind it
+    if ((await $.ui.panes()).some((p) => p.id === PANE)) await $.ui.close({ id: PANE })
+    if (!S.ready && !(await $.store.get('greeted'))) {
+      await $.store.set('greeted', true)
+      $.ui.toast(`h2h is ready. It offers a chat when Claude has been busy for ${S.delay} seconds. Type /h2h to set it up.`)
+    }
     await $.command.register({ name: 'h2h', description: 'Talk to another human while Claude works', argumentHint: '[hello|pause|resume|delete]', immediate: true })
     return next(e)
   })
@@ -201,6 +207,8 @@ async function join($) {
 
 // ---- the visit
 async function offer($, turnId) {
+  // A visit whose pane is gone, however it was closed, must not keep new offers away
+  if (!['idle', 'offer', 'chat'].includes(S.stage) && !(await $.ui.panes()).some((p) => p.id === PANE)) await reset($)
   if (!S.working || S.paused || S.stage !== 'idle' || S.turn !== turnId) return
   if (!(await $.session.surfaces()).length) return // nobody is looking
   let friend = ''
@@ -405,7 +413,7 @@ async function erase($) {
   } catch (error) {
     if (error.status !== 401) return void $.ui.toast('Nothing was deleted: the h2h server cannot be reached. Try again later.')
   }
-  for (const key of ['token', 'nick', 'profile', 'paused']) await $.store.delete(key)
+  for (const key of ['token', 'nick', 'profile', 'paused', 'greeted']) await $.store.delete(key)
   await $.ui.close({ id: PANE })
   Object.assign(S, START, { run: S.run + 1, token: '', nick: '', ready: false, paused: false, profile: { stack: [], place: '' } })
   redraw($)
