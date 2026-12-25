@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Talk to another human while the machine does the work. Pairs you with someone else who is waiting for Claude.",
   "author": { "name": "h2h" },
-  "homepage": "https://h2h-while-you-wait.vercel.app",
+  "homepage": "https://h2h-wait.vercel.app",
   "repository": "https://github.com/geosaa-commits/h2h",
   "license": "MIT",
   "keywords": ["chat", "human", "break"],
@@ -14,7 +14,7 @@
       "type": "string",
       "title": "h2h server",
       "description": "Address of the h2h server that pairs people. Must start with https://, except on your own computer.",
-      "default": "https://h2h-while-you-wait.vercel.app"
+      "default": "https://h2h-wait.vercel.app"
     },
     "offer_after": {
       "type": "number",
