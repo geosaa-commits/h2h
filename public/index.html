@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>h2h while you wait</title>
-<meta name="claude:search" content="Landing page for h2h while you wait, an open source Claude Code plugin that pairs two people for a short text chat while Claude works. Visitors can copy the install command, learn the commands, play a scripted demo and read how matching, stars and privacy work. Bold blue and orange halves with two people facing each other. Also: developer chat roulette, human to human.">
+<meta name="claude:search" content="Landing page for h2h while you wait, an open source Claude Code plugin that pairs two people for a short text chat while Claude works. Visitors can watch a short animated example, copy the install command, learn the commands and read how matching, stars and privacy work. Bold blue and orange halves with two people facing each other. Also: developer chat roulette, human to human.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light;--you:#8AB8FF;--them:#FFB65C;--ink:#15171C;--paper:#F4F2EC}
@@ -55,7 +55,7 @@ nav a:hover{text-decoration:underline}
   <div class="lead">
     <h1>Talk to another human while the machine does the work</h1>
     <p>Your prompt is running. Somewhere, someone else is waiting too. h2h puts you in the same chat until one of you gets an answer.</p>
-    <div class="cta"><a class="btn solid" href="#install">Install h2h</a><a class="btn" href="#demo">Try the demo</a></div>
+    <div class="cta"><a class="btn solid" href="#install">Install h2h</a><a class="btn" href="#demo">Watch an example</a></div>
     <small>Open source, for Claude Code</small>
   </div>
   <div class="meet">
@@ -90,41 +90,36 @@ nav a:hover{text-decoration:underline}
 <main>
 <style>
 #demo{background:var(--ink);color:var(--paper)}
-#demo .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
-#demo .say p{margin:18px 0 0;max-width:36ch}
-#demo .say button{margin-top:24px;border-color:var(--paper)}
+#demo .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
 #demo :focus-visible{outline-color:var(--paper)}
-.term{background:#1B1E25;border:1px solid #454955;color:#E6E4DE;font:15px/1.5 'IBM Plex Mono',ui-monospace,monospace;height:560px;display:flex;flex-direction:column}
+#cap{margin-top:22px;font-size:clamp(20px,2.2vw,26px);line-height:1.3;min-height:3.9em;max-width:22ch;color:var(--them)}
+#demo small{display:block;font-size:15px;margin-top:14px}
+#pause{margin-top:18px;border-color:var(--paper);min-width:112px}
+.term{background:#1B1E25;border:1px solid #454955;color:#E6E4DE;font:15px/1.5 'IBM Plex Mono',ui-monospace,monospace;height:540px;display:flex;flex-direction:column;overflow:hidden}
 .term>.top{background:#262A33;color:#B9BBC4;padding:10px 18px;font-size:14px;display:flex;justify-content:space-between;gap:12px}
-#scr{flex:1;min-height:0;padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
-.term button{font-size:15px;border:1px solid #6A6F7D;min-height:44px;padding:6px 16px}
-.term .go{background:var(--them);border-color:var(--them);color:#1D1406}
-.term .send{background:var(--you);border-color:var(--you);color:#0D1626}
-.term .on{background:var(--you);border-color:var(--you);color:#0D1626}
-.term .star[aria-pressed=true]{background:var(--them);color:#1D1406}
-.term .star{border-color:var(--them);text-align:left;justify-content:flex-start}
-.term input,.term textarea{font:16px/1.4 'IBM Plex Mono',monospace;background:var(--ink);color:#E6E4DE;border:1px solid var(--you);border-radius:0;padding:10px 12px;flex:1;min-height:44px}
-.term textarea{resize:none}
-.y{color:var(--you);font-weight:600}.t{color:var(--them);font-weight:600}.dim{color:#B0B3BD}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+#scr{flex:1;min-height:0;padding:20px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.y{color:var(--you);font-weight:600}.t{color:var(--them);font-weight:600}.dim{color:#B0B3BD}.push{margin-top:auto}
+.k{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border:1px solid #6A6F7D;font-weight:600;text-align:center}
+.k.go{background:var(--them);border-color:var(--them);color:#1D1406}.k.sel{background:var(--you);border-color:var(--you);color:#0D1626}
+.k.hit{outline:3px solid var(--paper);outline-offset:3px}
+.row{display:flex;gap:10px}.row>*{flex:1}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.two span{display:block}
 .card{background:#E6E4DE;color:var(--ink);padding:14px 16px;font-weight:600}
 .msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:0;overflow:hidden}
-.msgs div{display:grid;grid-template-columns:56px 1fr;gap:8px;overflow-wrap:anywhere;flex:none}
-.end{background:var(--them);color:#1D1406;padding:10px 14px;font-weight:600}.end div{display:flex;justify-content:space-between}
-.end i{display:block;height:8px;background:#1D1406;margin-top:6px;transition:width .9s linear}
-.warn{border:1px solid #FF9C8F;padding:10px 14px}.push{margin-top:auto}
-form{display:flex;gap:8px;margin:0}
-@media(max-width:820px){#demo .in{grid-template-columns:minmax(0,1fr)}}
+.msgs div{display:grid;grid-template-columns:56px 1fr;gap:8px;flex:none}
+.end{background:var(--them);color:#1D1406;padding:10px 14px;font-weight:600}.end p{display:flex;justify-content:space-between}
+.end i{display:block;height:8px;background:#1D1406;margin-top:6px}
+.box{border:1px solid var(--you);background:var(--ink);min-height:44px;padding:9px 12px;white-space:nowrap;overflow:hidden}
+@media(max-width:820px){#demo .in{grid-template-columns:minmax(0,1fr)}#cap{min-height:2.6em;max-width:none}}
 </style>
 <section class="band" id="demo"><div class="in">
-  <div class="say">
-    <h2>Try a wait right here</h2>
-    <p>Say hello, send three messages, and see what happens when Claude finishes.</p>
-    <p>This is a demo, so Heron is scripted. In the real h2h, every human is a human.</p>
-    <button type="button" id="alone">Show me what happens when nobody is there</button>
+  <div>
+    <h2>Watch one wait</h2>
+    <p id="cap" aria-hidden="true">Claude is busy, so h2h asks if you want company.</p>
+    <small>An example, with made-up people.</small>
+    <button type="button" id="pause">Pause</button>
   </div>
-  <div class="term"><div class="top"><span><span class="y">h</span>2<span class="t">h</span> while you wait</span><span id="stat"></span></div><div id="scr"></div></div>
+  <div class="term" role="img" aria-label="Animated example. While Claude works, h2h offers a chat. You accept and meet Heron, who works with Go in Brazil. You talk about the question: What would you keep doing even if nobody ever found out? Claude finishes, a ten second countdown runs, you star each other, and next time you are paired again. If nobody else is waiting, h2h says so."><div class="top"><span><span class="y">h</span>2<span class="t">h</span> while you wait</span><span id="stat"></span></div><div id="scr"></div></div>
 </div></section>
 
 <style>
@@ -243,8 +238,6 @@ footer p{margin-top:clamp(48px,7vw,90px);font-size:15px}
 <script>
 {
 const Q=['What would you keep doing even if nobody ever found out?','What do you know now that nobody could have told you?','Is it better to be understood or to be forgiven?','When did you last change your mind about something that mattered?','If you swapped memories with a stranger tonight, which one would be you?'];
-const R=['Ha, same here. I think I would still cook for people.','Is it still kindness if nobody sees it?','I like that. Stealing it for dinner tonight.'];
-const RISK=/https?:|www\.|\S+@\S+\.\S+|sk-|api[_ -]?key|password|[A-Za-z0-9_-]{24,}|\w+\.(com|io|dev|ch|net|org)\b/i;
 const $=i=>document.getElementById(i);
 // Fills every GitHub link and the install line.
 const REPO='geosaa-commits/h2h';
@@ -252,48 +245,39 @@ if(REPO){$('line').textContent='/plugin install '+REPO;document.querySelectorAll
 else document.querySelectorAll('[data-gh]').forEach(a=>a.title='GitHub link to be added');
 let hq=0;$('nextq').onclick=()=>{hq=(hq+1)%Q.length;$('q').textContent=Q[hq]};
 $('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('line').textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren($('line'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2000)};
-const fresh=()=>({s:'offer',m:[],q:0,n:0,left:10,rate:'',star:false,warn:false,draft:'',note:''});
-let S=fresh(),run=0,tick;
-const scr=$('scr'),stat=$('stat');
-const el=(t,c,x,...k)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;e.append(...k);return e};
-const btn=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
-const go=(o,focus=true)=>{Object.assign(S,o);draw(focus)};
-const later=(ms,f)=>{const r=run;setTimeout(()=>{if(r===run)f()},ms)};
-const reset=s=>{run++;clearInterval(tick);S=fresh();S.s=s||'offer'};
-const card=x=>el('div','card',x);
-function hello(){run++;clearInterval(tick);go({s:'find'});later(1800,()=>{go({s:'chat',m:[]});later(1200,()=>hear('Hi! Also stuck waiting?'))})}
-function hear(t){if(S.s!=='chat'&&S.s!=='end')return;S.m.push(['Heron',t]);draw(false)}
-function count(){clearInterval(tick);tick=setInterval(()=>{S.left--;if(S.left<=0){clearInterval(tick);go({s:'rate'},false)}else{const n=$('n');if(n){n.textContent=S.left;$('bar').style.width=S.left*10+'%'}}},1000)}
-function send(e){e.preventDefault();const t=S.draft.trim();if(!t)return;
-  if(RISK.test(t)){go({warn:true});return}
-  S.m.push(['You',t]);S.draft='';S.warn=false;const n=S.n++;draw();
-  later(1200,()=>hear(R[n]||'Good luck with your build!'));
-  if(n===2)later(2600,()=>{if(S.s==='chat'){go({s:'end',left:10});count()}})}
-function draw(focus=true){
-  const had=document.activeElement===$('msg');scr.replaceChildren();
-  const add=(...k)=>scr.append(...k.filter(Boolean)),s=S.s;
-  const busy=!['end','rate','bye'].includes(s);
-  stat.textContent=s==='chat'?'Connected':s==='end'?'Ending':'';
-  if(s==='offer'||s==='again'||s==='bye')add(el('div','','> add rate limiting to uploads and test it'),el('div','dim',busy?'Claude is working…':'Claude is done. All 14 tests pass.'));
-  if(s==='offer'||s==='again')add(el('div','push','',el('div','t',s==='offer'?'Talk to another human while the machine does the work?':'★ Heron is waiting too.'),el('div','',s==='offer'?'We will look for someone who is waiting too.':'You starred each other last time.')),btn(s==='offer'?'Say hello':'Talk again','go',hello));
-  if(s==='bye')add(el('div','push','Back to work. See you at the next wait.'),btn('Play it again','go',()=>{reset();draw()}));
-  if(s==='find')add(el('div','push','Finding your human…'),el('div','dim','They will see this, and nothing else:'),el('div','two push','',el('div','','',el('span','y','Otter'),el('span','','TypeScript, React'),el('span','','Switzerland'))));
-  if(s==='alone'){const l=el('label','','Your thoughts, if you like'),a=el('textarea');l.htmlFor=a.id='thought';a.placeholder='Take your time';a.value=S.note;a.oninput=()=>S.note=a.value;
-    add(el('div','','',el('b','','No other human found.')),el('div','t',"We won't fake a human. That would defeat the whole purpose."),el('div','','So this question is all yours.'),card(Q[S.q]),l,a,el('div','dim','Only for you. This stays in your browser.'),
-    el('div','row','',btn('Another question','',()=>go({q:(S.q+1)%Q.length})),btn('Back to the start','',()=>{reset();draw()})))}
-  if(s==='chat'||s==='end'){
-    const ms=el('div','msgs');ms.setAttribute('aria-live','polite');S.m.slice(-4).forEach(([w,t])=>ms.append(el('div','','',el('span',w==='You'?'y':'t',w),el('span','',t))));
-    const f=el('form'),i=el('input'),b=el('button','send','Send');i.id='msg';i.setAttribute('aria-label','Message to Heron');i.placeholder='Say something human';i.autocomplete='off';i.value=S.draft;i.oninput=()=>S.draft=i.value;f.onsubmit=send;f.append(i,b);
-    let end;if(s==='end'){end=el('div','end','',el('div','','',el('span','','Claude is done. Say goodbye.'),el('span','',String(S.left))));end.querySelector('span:last-child').id='n';const bar=el('i');bar.id='bar';bar.style.width=S.left*10+'%';end.append(bar)}
-    add(el('div','two','',el('div','','',el('span','y','You, as Otter'),el('span','','TypeScript, React'),el('span','','Switzerland')),el('div','','',el('span','t','Heron'),el('span','','Go, Postgres'),el('span','','Brazil'))),card(Q[S.q]),ms,S.warn&&el('div','warn','Not sent. That looks like a link, key or address. Keep it human.'),end,f);
-    if(had||(focus&&S.n))i.focus({preventScroll:true})}
-  if(s==='rate'){const st=btn(S.star?'★ You starred Heron':'☆ Star Heron','star',()=>go({star:!S.star}));st.setAttribute('aria-pressed',S.star);
-    add(el('div','push','How was talking to Heron?'),el('div','dim','They never see your rating.'),el('div','row','',...['Meh','Good','Great'].map(r=>{const b=btn(r,S.rate===r?'on':'',()=>go({rate:r}));b.setAttribute('aria-pressed',S.rate===r);return b})),st,el('div','dim','If Heron stars you too, you meet again.'),btn('Back to work','go',()=>{const star=S.star;reset(star?'again':'bye');draw()}))}
+
+// The example: scr shows frame(t), where t runs from 0 to LOOP seconds. Nothing here takes input.
+const LOOP=35,TALK=[[6.6,'Heron','Hi! Also stuck waiting?'],[9,'You','Always. So, the question?'],[11.2,'Heron','I would still cook for people.'],[14,'You','Terrible piano. Every evening.'],[17,'Heron','Love that. Bye, Otter!'],[19,'You','Go cook something!']];
+const CAPS=[[0,'Claude is busy, so h2h asks if you want company.'],[3.6,'First, h2h shows you exactly what they will see about you.'],[5.6,'Someone else is waiting too. One big question gets you started.'],[15.6,'Claude is done. You both get ten seconds to say goodbye.'],[20.8,'Liked it? Give them a star. They never see your rating.'],[24.6,'You both gave a star, so next time you meet again.'],[29,"Nobody there? h2h says so, and the question is yours."]];
+const face=(c,n,a,b)=>`<div><span class="${c}">${n}</span><span>${a}</span><span>${b}</span></div>`,me=n=>face('y',n,'TypeScript, React','Switzerland');
+const key=(x,c='',hit)=>`<div class="k ${c}${hit?' hit':''}">${x}</div>`;
+const work=(ask,done)=>`<div>&gt; ${ask}</div><div class="dim">${done?'Claude is done.':'Claude is working…'}</div>`;
+const card=`<div class="card">${Q[0]}</div>`;
+function frame(t){
+  if(t<3.6)return work('add rate limiting to uploads and test it')+`<div class="push"><div class="t">Talk to another human while the machine does the work?</div><div>We will look for someone who is waiting too.</div></div>`+`<div class="row">${key('Say hello','go',t>2.6)}${key('Not now')}</div>`;
+  if(t<5.6)return `<div class="push"><b>Finding your human…</b></div><div class="dim">They will see this, and nothing else:</div><div class="two" style="margin-bottom:auto">${me('Otter')}</div>`;
+  if(t<20.8){
+    const said=TALK.filter(m=>m[0]<=t).slice(-4).map(([,w,x])=>`<div><span class="${w==='You'?'y':'t'}">${w}</span><span>${x}</span></div>`).join('');
+    const next=TALK.find(m=>m[1]==='You'&&t<m[0]&&t>m[0]-1.3),typed=next?next[2].slice(0,Math.ceil(next[2].length*(t-next[0]+1.3)/1.2)):'';
+    const left=Math.max(0,10-Math.floor((t-15.6)*2));
+    return `<div class="two">${me('You, as Otter')}${face('t','Heron','Go, Postgres','Brazil')}</div>${card}<div class="msgs">${said}</div>`+(t>=15.6?`<div class="end"><p><span>Claude is done. Say goodbye.</span><span>${left}</span></p><i style="width:${left*10}%"></i></div>`:'')+`<div class="box">${typed||'<span class="dim">Say something human</span>'}</div>`;
+  }
+  if(t<24.6)return `<div class="push"><b>How was talking to Heron?</b><div class="dim">They never see your rating.</div></div><div class="row">${key('Meh')}${key('Good')}${key('Great',t>21.8?'sel':'',t>21.8&&t<22.3)}</div>${key(t>23?'★ You starred Heron':'☆ Star Heron',t>23?'go':'',t>23&&t<23.5)}<div class="dim" style="margin-bottom:auto">If Heron stars you too, you meet again.</div>`;
+  if(t<29)return work('now add the same limit to downloads')+`<div class="push"><div class="t">★ Heron is waiting too.</div><div>You starred each other last time.</div></div><div class="row">${key('Talk again','go',t>27.8)}${key('Not now')}</div>`;
+  return `<div><b>No other human found.</b></div><div class="t">We won't fake a human. That would defeat the whole purpose.</div><div>So this question is all yours.</div><div class="card">${Q[1]}</div><div class="dim">Your thoughts stay on your computer.</div><div class="dim push">Still looking. If someone turns up, h2h asks before connecting you.</div>`;
 }
-$('alone').onclick=()=>{reset('find');draw();later(1800,()=>go({s:'alone',q:0}));document.querySelector('.term').scrollIntoView({block:'nearest'})};
-const start=d=>{if(d&&d.S){S=d.S;hq=d.hq|0;$('q').textContent=Q[hq];if(S.s==='find')S.s='offer';if(S.s==='end')count()}draw(false)};
-window.claude?.hot?.snapshot?.(()=>({S,hq}));
-if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+let t=0,on=true,seen=false,was='';
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const draw=()=>{const f=frame(t);if(f!==was){was=f;$('scr').innerHTML=f}
+  const c=CAPS.filter(x=>x[0]<=t).at(-1)[1];if($('cap').textContent!==c)$('cap').textContent=c;
+  $('stat').textContent=t>=5.6&&t<20.8?(t<15.6?'Connected':'Ending'):''};
+const label=()=>$('pause').textContent=on?'Pause':'Play';
+const calm=()=>{if(still.matches){on=false;t=14.5}else on=true;label();draw()};
+$('pause').onclick=()=>{on=!on;label()};
+still.addEventListener('change',calm);
+const eye=new IntersectionObserver(([e])=>{seen=e.isIntersecting},{threshold:.35});eye.observe(document.querySelector('.term'));
+setInterval(()=>{if(on&&seen&&!document.hidden){t=(t+.1)%LOOP;draw()}},100);
+calm();
 }
 </script>
 </body>
